@@ -82,6 +82,9 @@ const PHONE_RE = /\(?\d{3}\)?[\s.\-]\d{3}[\s.\-]\d{4}/g;
 
       results.push({ ...addr, name: info.name, phone: info.phone, allPhones: info.allPhones, status: info.phone ? 'found' : 'no_phone' });
       fs.writeFileSync(outPath, JSON.stringify(results));
+      if (info.phone) {
+        console.log(`LEAD [${i+1}]: ${info.name} | ${info.phone} | ${addr.street}`);
+      }
 
       if ((i - startIdx + 1) % 20 === 0) {
         const found = results.filter(r => r.phone).length;
